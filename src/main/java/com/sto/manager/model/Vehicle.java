@@ -14,17 +14,17 @@ public class Vehicle {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 17, unique = true) // VIN всегда 17 символов
+    @Column(nullable = false, length = 17, unique = true)
     private String vin;
 
-    private String make;  // Марка (например, BMW)
-    private String model; // Модель (например, X5)
-    private Integer year; // Год выпуска
+    private String make;  // Марка
+    private String model; // Модель
+    private Integer year; // Рік випуску
 
-    private Integer mileage; // Текущий пробег (нужен для нашей инновационной фичи)
+   // private Integer mileage;
 
-    // Много машин могут принадлежать одному клиенту
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "client_id", nullable = false) // Внешний ключ в таблице БД
+    @JoinColumn(name = "client_id", nullable = false)
     private Client client;
 }
